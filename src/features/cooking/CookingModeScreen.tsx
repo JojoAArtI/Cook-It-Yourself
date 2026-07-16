@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { formatTimer } from '@/domain/cooking/session';
@@ -53,6 +53,10 @@ export function CookingModeScreen({ sessionId }: { readonly sessionId: string })
 
   return (
     <Screen testID="cooking-mode-screen" edges={['top', 'bottom']}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Exit cooking mode" onPress={() => router.back()} style={styles.exitButton}>
+        <Ionicons name="chevron-down" size={20} color={colors.textMuted} />
+        <Text style={styles.exitText}>Save and exit</Text>
+      </Pressable>
       <View style={styles.topRow}>
         <View><Text style={styles.eyebrow}>COOKING MODE</Text><Text style={styles.dishName}>{recipe.dish.name}</Text></View>
         <Text style={styles.stepCount}>{cookingSession.currentStepIndex + 1}/{recipe.steps.length}</Text>
@@ -99,6 +103,8 @@ export function CookingModeScreen({ sessionId }: { readonly sessionId: string })
 }
 
 const styles = StyleSheet.create({
+  exitButton: { alignSelf: 'flex-start', minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  exitText: { color: colors.textMuted, fontSize: 14, fontWeight: '700' },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   eyebrow: { color: colors.primary, fontSize: 12, fontWeight: '900', letterSpacing: 1.2 },
   dishName: { color: colors.text, fontSize: 17, fontWeight: '800', marginTop: 3 },
