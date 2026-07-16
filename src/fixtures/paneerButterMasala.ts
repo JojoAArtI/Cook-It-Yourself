@@ -1,0 +1,112 @@
+import type { Ingredient } from '@/domain/ingredients/types';
+import type { Recipe, RecipeCustomization } from '@/domain/recipes/types';
+
+export const paneerButterMasalaIngredients = [
+  { id: 'paneer', name: 'Paneer', category: 'dairy', searchTerms: ['fresh paneer'], dietaryTags: ['vegetarian'] },
+  { id: 'tomato', name: 'Ripe tomatoes', category: 'produce', searchTerms: ['tomato'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'onion', name: 'Onion', category: 'produce', searchTerms: ['onion'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'cashew', name: 'Cashews', category: 'pantry', searchTerms: ['cashew nuts'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'butter', name: 'Butter', category: 'dairy', searchTerms: ['unsalted butter'], dietaryTags: ['vegetarian'] },
+  { id: 'cream', name: 'Fresh cream', category: 'dairy', searchTerms: ['fresh cream'], dietaryTags: ['vegetarian'] },
+  { id: 'ginger-garlic', name: 'Ginger-garlic paste', category: 'pantry', searchTerms: ['ginger garlic paste'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'chilli', name: 'Kashmiri chilli powder', category: 'spice', searchTerms: ['kashmiri chilli powder'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'garam-masala', name: 'Garam masala', category: 'spice', searchTerms: ['garam masala'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'kasuri-methi', name: 'Kasuri methi', category: 'herb', searchTerms: ['kasuri methi'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'salt', name: 'Salt', category: 'pantry', searchTerms: ['salt'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'oil', name: 'Neutral oil', category: 'pantry', searchTerms: ['sunflower oil'], dietaryTags: ['vegetarian', 'vegan'] },
+  { id: 'coriander', name: 'Fresh coriander', category: 'herb', searchTerms: ['coriander leaves'], dietaryTags: ['vegetarian', 'vegan'] },
+] as const satisfies readonly Ingredient[];
+
+export const paneerButterMasalaRecipe = {
+  dish: {
+    id: 'dish_paneer_butter_masala',
+    name: 'Paneer Butter Masala',
+    slug: 'paneer-butter-masala',
+    cuisine: 'North Indian',
+    difficulty: 'medium',
+    baseServings: 4,
+    estimatedPrepMinutes: 20,
+    estimatedCookMinutes: 45,
+    estimatedCostPerServingPaise: 14500,
+    tags: ['Vegetarian', 'Comfort food', 'Popular'],
+    heroImageKey: 'paneer-butter-masala',
+    summary: 'Tender paneer in a silky tomato-cashew gravy, finished with butter and cream.',
+  },
+  ingredients: paneerButterMasalaIngredients,
+  recipeIngredients: [
+    { ingredientId: 'paneer', quantity: 400, unit: 'g', pantryEligible: false, note: 'cut into 2 cm cubes' },
+    { ingredientId: 'tomato', quantity: 500, unit: 'g', pantryEligible: true, note: 'roughly chopped' },
+    { ingredientId: 'onion', quantity: 150, unit: 'g', pantryEligible: true, note: 'sliced' },
+    { ingredientId: 'cashew', quantity: 40, unit: 'g', pantryEligible: true },
+    { ingredientId: 'butter', quantity: 30, unit: 'g', pantryEligible: true },
+    { ingredientId: 'cream', quantity: 100, unit: 'ml', pantryEligible: false },
+    { ingredientId: 'ginger-garlic', quantity: 20, unit: 'g', pantryEligible: true },
+    { ingredientId: 'chilli', quantity: 2, unit: 'tsp', pantryEligible: true, spiceSensitive: true },
+    { ingredientId: 'garam-masala', quantity: 1, unit: 'tsp', pantryEligible: true },
+    { ingredientId: 'kasuri-methi', quantity: 1, unit: 'tbsp', pantryEligible: true },
+    { ingredientId: 'salt', quantity: 1.5, unit: 'tsp', pantryEligible: true },
+    { ingredientId: 'oil', quantity: 1, unit: 'tbsp', pantryEligible: true },
+    { ingredientId: 'coriander', quantity: 10, unit: 'g', pantryEligible: true },
+  ],
+  equipment: ['Heavy pan', 'Blender', 'Knife', 'Chopping board'],
+  steps: [
+    {
+      id: 'step_prep', title: 'Prep the base', expectedMinutes: 5,
+      instruction: 'Cube the paneer, slice the onion, and roughly chop the tomatoes. Keep everything in separate bowls.',
+      ingredientIds: ['paneer', 'onion', 'tomato'], equipment: ['Knife', 'Chopping board'],
+      visualCue: 'Paneer cubes should be even so they warm through at the same rate.',
+      rescueTip: 'If paneer feels firm, soak the cubes in warm water while the gravy cooks.',
+    },
+    {
+      id: 'step_aromatics', title: 'Soften the aromatics', expectedMinutes: 8, timerSeconds: 480,
+      instruction: 'Heat oil in a heavy pan. Add onion and cook over medium heat, then stir in ginger-garlic paste.',
+      ingredientIds: ['oil', 'onion', 'ginger-garlic'], equipment: ['Heavy pan'],
+      visualCue: 'The onion should look translucent with pale golden edges, not dark brown.',
+      rescueTip: 'If it catches, lower the heat and loosen with one tablespoon of water.',
+    },
+    {
+      id: 'step_tomatoes', title: 'Cook the tomatoes', expectedMinutes: 10, timerSeconds: 600,
+      instruction: 'Add tomatoes, cashews, chilli powder, and half the salt. Cook until the tomatoes collapse.',
+      ingredientIds: ['tomato', 'cashew', 'chilli', 'salt'], equipment: ['Heavy pan'],
+      visualCue: 'The mixture is ready when it is jammy and oil begins to glisten at the edges.',
+      rescueTip: 'Cover for two minutes if the tomatoes are slow to soften.',
+    },
+    {
+      id: 'step_blend', title: 'Blend until silky', expectedMinutes: 5,
+      instruction: 'Cool the tomato mixture briefly, then blend with 250 ml water until completely smooth.',
+      ingredientIds: [], equipment: ['Blender'],
+      visualCue: 'The sauce should pour in a continuous ribbon without visible onion pieces.',
+      rescueTip: 'Blend in two batches if your blender jar is small, and vent steam safely.',
+    },
+    {
+      id: 'step_gravy', title: 'Finish the gravy', expectedMinutes: 8, timerSeconds: 480,
+      instruction: 'Return the sauce to the pan. Add butter and simmer gently, stirring often.',
+      ingredientIds: ['butter'], equipment: ['Heavy pan'],
+      visualCue: 'The gravy should coat the back of a spoon but still flow easily.',
+      rescueTip: 'Thin an overly thick gravy with warm water, one tablespoon at a time.',
+    },
+    {
+      id: 'step_paneer', title: 'Warm the paneer', expectedMinutes: 5, timerSeconds: 300,
+      instruction: 'Fold in paneer and simmer on low heat. Avoid vigorous boiling so the paneer stays tender.',
+      ingredientIds: ['paneer'], equipment: ['Heavy pan'],
+      visualCue: 'The paneer should be hot through and remain soft at the edges.',
+      rescueTip: 'Turn off the heat early if paneer begins to look rubbery.',
+    },
+    {
+      id: 'step_finish', title: 'Season and finish', expectedMinutes: 3,
+      instruction: 'Crush kasuri methi between your palms. Stir it in with garam masala and cream, then taste for salt.',
+      ingredientIds: ['kasuri-methi', 'garam-masala', 'cream', 'salt', 'coriander'], equipment: ['Heavy pan'],
+      visualCue: 'The finished gravy should be glossy, aromatic, and softly orange-red.',
+      rescueTip: 'Balance excess heat with a small extra spoonful of cream.',
+    },
+  ],
+} as const satisfies Recipe;
+
+export const defaultRecipeCustomization = {
+  servings: 4,
+  spiceLevel: 'medium',
+  pantryIngredientIds: ['salt', 'oil', 'garam-masala'],
+  budgetMode: 'balanced',
+  dietPreference: 'vegetarian',
+  timeMode: 'standard',
+} as const satisfies RecipeCustomization;
