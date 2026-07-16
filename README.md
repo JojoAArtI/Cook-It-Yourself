@@ -53,9 +53,43 @@ CIY connects dish discovery, pantry-aware recipe planning, ingredient buying, an
 
 ## Tech direction
 
-- React Native mobile app
-- TypeScript
+- Expo SDK 57 / React Native 0.86 mobile app
+- Expo Router with a three-tab Android-first shell
+- strict TypeScript
 - modular domain-driven app structure
 - mock Swiggy provider first
 - real Swiggy MCP provider later
 - backend-for-frontend for orchestration and auth handling
+
+## Running the foundation
+
+Prerequisites:
+
+- Node.js 22.13 or newer (Node 22 LTS is recommended)
+- npm
+- Android Studio/emulator, or another Expo-compatible development target
+
+```bash
+npm install
+npm run android
+```
+
+Other useful commands:
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run export:android
+```
+
+The current app is deliberately **Demo Mode only**. Dish data, product matches, the address, and the cart are deterministic local fixtures. Preparing the cart does not authenticate with Swiggy, mutate a real Instamart cart, place an order, or initiate payment.
+
+## Implemented demo flow
+
+1. Open the featured Paneer Butter Masala dish.
+2. Change servings, spice level, pantry items, and shopping preference.
+3. Review scaled ingredients and deterministic mock product variants.
+4. Prepare a full-replacement demo cart and re-read its server-style snapshot.
+5. Start Cooking Mode, progress through structured steps, and use step timers.
+6. Resume the locally persisted session from the Cook tab after a restart.

@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewProps, type ViewStyle } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { colors, spacing } from '@/ui/theme';
 
@@ -9,11 +9,12 @@ interface ScreenProps extends PropsWithChildren {
   readonly contentStyle?: ViewStyle;
   readonly testID?: string;
   readonly refreshControl?: ScrollViewProps['refreshControl'];
+  readonly edges?: readonly Edge[];
 }
 
-export function Screen({ children, scroll = true, contentStyle, testID, refreshControl }: ScreenProps) {
+export function Screen({ children, scroll = true, contentStyle, testID, refreshControl, edges = ['bottom'] }: ScreenProps) {
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']} testID={testID}>
+    <SafeAreaView style={styles.safe} edges={edges} testID={testID}>
       {scroll ? (
         <ScrollView
           contentContainerStyle={[styles.content, contentStyle]}

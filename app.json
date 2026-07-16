@@ -6,7 +6,6 @@
     "orientation": "portrait",
     "scheme": "ciy",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "android": {
       "package": "com.cookityourself.ciy",
       "predictiveBackGestureEnabled": false
@@ -26,7 +25,8 @@
           "backgroundColor": "#FFF8EF",
           "imageWidth": 120
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,

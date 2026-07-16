@@ -22,7 +22,7 @@ export function CookingModeScreen({ sessionId }: { readonly sessionId: string })
 
   if (!cookingSession || cookingSession.id !== sessionId) {
     return (
-      <Screen>
+      <Screen edges={['top', 'bottom']}>
         <View style={styles.empty}>
           <Ionicons name="restaurant-outline" size={44} color={colors.primary} />
           <Text style={styles.finishedTitle}>This cooking session isn’t available.</Text>
@@ -34,7 +34,7 @@ export function CookingModeScreen({ sessionId }: { readonly sessionId: string })
 
   if (cookingSession.status === 'finished') {
     return (
-      <Screen testID="cooking-finished-screen">
+      <Screen testID="cooking-finished-screen" edges={['top', 'bottom']}>
         <View style={styles.finishedCard}>
           <View style={styles.doneIcon}><Ionicons name="checkmark" size={42} color={colors.surface} /></View>
           <Text style={styles.finishedTitle}>Dinner is ready.</Text>
@@ -52,7 +52,7 @@ export function CookingModeScreen({ sessionId }: { readonly sessionId: string })
   const progress = ((cookingSession.currentStepIndex + 1) / recipe.steps.length) * 100;
 
   return (
-    <Screen testID="cooking-mode-screen">
+    <Screen testID="cooking-mode-screen" edges={['top', 'bottom']}>
       <View style={styles.topRow}>
         <View><Text style={styles.eyebrow}>COOKING MODE</Text><Text style={styles.dishName}>{recipe.dish.name}</Text></View>
         <Text style={styles.stepCount}>{cookingSession.currentStepIndex + 1}/{recipe.steps.length}</Text>

@@ -12,7 +12,7 @@ import { Screen } from '@/ui/Screen';
 import { Section } from '@/ui/Section';
 import { colors, radius, spacing } from '@/ui/theme';
 
-const heroImage = require('@/assets/images/paneer-butter-masala.png');
+const heroImage = require('../../../assets/images/paneer-butter-masala.png');
 const SERVING_OPTIONS = [2, 3, 4, 6] as const;
 const SPICE_OPTIONS = ['mild', 'medium', 'hot'] as const satisfies readonly SpiceLevel[];
 const BUDGET_OPTIONS = ['balanced', 'value'] as const satisfies readonly BudgetMode[];

@@ -8,7 +8,7 @@ import { Screen } from '@/ui/Screen';
 import { colors, radius, shadow, spacing } from '@/ui/theme';
 import { formatMoney } from '@/ui/format';
 
-const heroImage = require('@/assets/images/paneer-butter-masala.png');
+const heroImage = require('../../../assets/images/paneer-butter-masala.png');
 
 export function HomeScreen() {
   const router = useRouter();

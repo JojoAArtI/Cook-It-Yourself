@@ -20,6 +20,19 @@ CIY is split into four layers:
 - cooking progress
 - local caching of current recipe session
 
+## Implemented mobile foundation
+
+The current repository contains an Expo SDK 57 client. It does not contain the future application backend yet.
+
+- `src/app` contains thin Expo Router route entries and the Home, Cook, and Profile tab shell.
+- `src/features` contains screen composition and interaction state bindings.
+- `src/domain` contains framework-independent recipe, ingredient, recommendation, and cooking-session logic.
+- `src/services/swiggy` contains the commerce port and mock/live provider implementations.
+- `src/state` owns app coordination and versioned cooking-session persistence.
+- `src/ui` contains design tokens and reusable app-native components.
+
+Route parameters carry stable dish/session IDs only. Recipe customization, recommendations, the cart snapshot, and cooking progress remain outside navigation state.
+
 ## Backend responsibilities
 
 - recipe generation orchestration
@@ -60,10 +73,22 @@ Expose an internal interface:
 ### Mock mode
 Use seeded fixtures and deterministic responses.
 
+The implemented MVP port exposes only:
+
+- `getAddresses()`
+- `searchProducts({ addressId, query, offset? })`
+- `getCart()`
+- `replaceCart({ selectedAddressId, items })`
+- `clearCart()`
+
+`MockSwiggyProvider` owns an in-memory, server-style cart. `replaceCart` replaces all lines and application services re-fetch the snapshot after mutation.
+
 ### Live mode
 Map exactly to Swiggy MCP behavior.
 Never assume unsupported parameters.
 Always re-read official docs before changing adapter contracts.
+
+`LiveSwiggyMcpProvider` currently throws a typed `provider_unavailable` error for every method. It has no fabricated MCP client, auth shortcut, payload mapping, checkout, payment, order, or tracking behavior.
 
 ## Important state boundaries
 
@@ -74,6 +99,8 @@ Safe to reset.
 ### Cooking session state
 Current dish, current step, active timers, pantry status.
 Should be recoverable.
+
+Only the active cooking session is persisted in AsyncStorage under `ciy.cooking-session.v1`. Running timers store an end timestamp and are reconciled on foreground/restart; the app does not rely on background JavaScript intervals.
 
 ### Cart state
 Authoritative in Swiggy when live mode is enabled.

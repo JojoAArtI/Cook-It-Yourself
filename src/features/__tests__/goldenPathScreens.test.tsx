@@ -32,14 +32,18 @@ function renderWithApp(ui: React.ReactElement, storage = memoryStorage()) {
 describe('golden path screens', () => {
   beforeEach(() => { mockPush.mockClear(); mockReplace.mockClear(); });
 
-  it('opens dish detail from Home', () => {
-    renderWithApp(<HomeScreen />);
+  it('opens dish detail from Home', async () => {
+    const storage = memoryStorage();
+    renderWithApp(<HomeScreen />, storage);
+    await waitFor(() => expect(storage.clear).toHaveBeenCalled());
     fireEvent.press(screen.getByLabelText(`Open ${paneerButterMasalaRecipe.dish.name}`));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/dish/[dishId]', params: { dishId: paneerButterMasalaRecipe.dish.id } });
   });
 
-  it('updates scaled ingredients and pantry state on Dish Detail', () => {
-    renderWithApp(<DishDetailScreen dishId={paneerButterMasalaRecipe.dish.id} />);
+  it('updates scaled ingredients and pantry state on Dish Detail', async () => {
+    const storage = memoryStorage();
+    renderWithApp(<DishDetailScreen dishId={paneerButterMasalaRecipe.dish.id} />, storage);
+    await waitFor(() => expect(storage.clear).toHaveBeenCalled());
     fireEvent.press(screen.getByText('2'));
     expect(screen.getByText(/200 g · cut into 2 cm cubes/)).toBeOnTheScreen();
     fireEvent.press(screen.getByText('Ripe tomatoes'));
