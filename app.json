@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "CIY",
+    "slug": "ciy",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "ciy",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.cookityourself.ciy",
+      "predictiveBackGestureEnabled": false
+    },
+    "ios": {
+      "bundleIdentifier": "com.cookityourself.ciy",
+      "supportsTablet": true
+    },
+    "web": {
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFF8EF",
+          "imageWidth": 120
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
