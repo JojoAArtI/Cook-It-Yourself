@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { calculateRecommendationTotal } from '@/domain/cart/recommendations';
 import { formatQuantity, getPantryIngredients } from '@/domain/recipes/recipeMath';

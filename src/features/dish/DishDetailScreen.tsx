@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { formatQuantity } from '@/domain/recipes/recipeMath';
 import type { BudgetMode, SpiceLevel } from '@/domain/recipes/types';
